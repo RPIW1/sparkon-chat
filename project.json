@@ -1,0 +1,23 @@
+{
+  "overview": "Sparkon is a safe, anonymous random stranger chat app. No email or registration required — just pick your interests, get matched instantly, and start chatting. Every session is ephemeral with built-in content moderation and reporting tools to keep conversations safe.",
+  "features": [
+    "Instant random stranger matching with interest filters",
+    "Real-time text chat with typing indicators",
+    "Client-side content filtering for blocked terms",
+    "Message reporting and backend moderation queue",
+    "Safety tips and session controls (Skip, End Chat)",
+    "Ephemeral sessions — no message history stored",
+    "Live active user count on the lobby"
+  ],
+  "category": "social",
+  "tags": [
+    "chat",
+    "anonymous",
+    "random",
+    "social",
+    "safe",
+    "moderation",
+    "real-time"
+  ],
+  "last_updated": "2026-04-15T09:10:18.518Z"
+}

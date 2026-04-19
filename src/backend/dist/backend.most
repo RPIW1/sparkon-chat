@@ -1,0 +1,93 @@
+// Version: 1.0.0
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type MessageId__106970369 = Nat;
+type Message__491917172 =
+  {
+    id : MessageId__106970369;
+    senderId : UserId__630686794;
+    sessionId : SessionId__451097909;
+    text : Text;
+    timestamp : Timestamp__280267593
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type Node__585180226<T> =
+  {
+    var next : ?Node__585180226<T>;
+    var previous : ?Node__585180226<T>;
+    value : T
+  };
+type Report__532894862 =
+  {
+    messageId : MessageId__106970369;
+    reason : Text;
+    reporterUserId : UserId__630686794;
+    sessionId : SessionId__451097909;
+    timestamp : Timestamp__280267593
+  };
+type SessionId__451097909 = Nat;
+type SessionInternal__752985748 =
+  {
+    var answer : ?Text;
+    id : SessionId__451097909;
+    var messages : [Message__491917172];
+    var offer : ?Text;
+    var status : SessionStatus__438419571;
+    var typingA : Bool;
+    var typingB : Bool;
+    userA : UserId__630686794;
+    var userAIceCandidates : [Text];
+    userB : UserId__630686794;
+    var userBIceCandidates : [Text];
+    videoEnabled : Bool
+  };
+type SessionStatus__438419571 = {#active; #ended};
+type Timestamp__280267593 = Int;
+type UserId__630686794 = Principal;
+type WaitingUser__1052703922 =
+  {
+    joinedAt : Timestamp__280267593;
+    tags : [Text];
+    userId : UserId__630686794;
+    videoEnabled : Bool
+  };
+actor {
+  stable blocklist :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Text]];
+      var elementIndex : Nat__490723111
+    };
+  stable var blocklistSeeded : Bool;
+  stable var nextMessageId : Nat;
+  stable var nextSessionId : Nat;
+  stable reports :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Report__532894862]];
+      var elementIndex : Nat__490723111
+    };
+  stable sessions :
+    {
+      var root :
+        Node__46230540<SessionId__451097909, SessionInternal__752985748>;
+      var size : Nat__490723111
+    };
+  stable userSessions :
+    {
+      var root : Node__46230540<UserId__630686794, SessionId__451097909>;
+      var size : Nat__490723111
+    };
+  stable waitingQueue :
+    {
+      var back : ?Node__585180226<WaitingUser__1052703922>;
+      var front : ?Node__585180226<WaitingUser__1052703922>;
+      var size : Nat__490723111
+    }
+};

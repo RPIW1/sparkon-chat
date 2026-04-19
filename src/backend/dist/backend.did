@@ -1,0 +1,120 @@
+type UserId = principal;
+type TypingResult = 
+ variant {
+   notParticipant;
+   ok;
+   sessionEnded;
+   sessionNotFound;
+ };
+type Timestamp = int;
+type SkipResult = 
+ variant {
+   notInSession;
+   queued;
+ };
+type SignallingState = 
+ record {
+   answer: opt text;
+   iceCandidates: vec text;
+   offer: opt text;
+ };
+type SignallingResult = 
+ variant {
+   notParticipant;
+   ok;
+   sessionEnded;
+   sessionNotFound;
+   videoNotEnabled;
+ };
+type SessionStatus = 
+ variant {
+   active;
+   ended;
+ };
+type SessionId = nat;
+type Session = 
+ record {
+   id: SessionId;
+   status: SessionStatus;
+   userA: UserId;
+   userB: UserId;
+   videoEnabled: bool;
+ };
+type SendMessageResult = 
+ variant {
+   notParticipant;
+   ok: Message;
+   sessionEnded;
+   sessionNotFound;
+ };
+type ReportResult = 
+ variant {
+   messageNotFound;
+   notParticipant;
+   ok;
+   sessionNotFound;
+ };
+type Report = 
+ record {
+   messageId: MessageId;
+   reason: text;
+   reporterUserId: UserId;
+   sessionId: SessionId;
+   timestamp: Timestamp;
+ };
+type PollTypingResult = 
+ variant {
+   notParticipant;
+   partnerTyping: bool;
+   sessionNotFound;
+ };
+type PollMessagesResult = 
+ variant {
+   notParticipant;
+   ok: vec Message;
+   sessionEnded;
+   sessionNotFound;
+ };
+type MessageId = nat;
+type Message = 
+ record {
+   id: MessageId;
+   senderId: UserId;
+   sessionId: SessionId;
+   "text": text;
+   timestamp: Timestamp;
+ };
+type JoinResult = 
+ variant {
+   matched: Session;
+   queued;
+ };
+type GetSignallingResult = 
+ variant {
+   notParticipant;
+   ok: SignallingState;
+   sessionEnded;
+   sessionNotFound;
+   videoNotEnabled;
+ };
+service : {
+  activeUserCount: () -> (nat) query;
+  addBlockedTerm: (term: text) -> ();
+  addIceCandidate: (candidate: text) -> (SignallingResult);
+  disconnect: () -> ();
+  getBlocklist: () -> (vec text) query;
+  getMySession: () -> (opt Session) query;
+  getReports: () -> (vec Report) query;
+  getSignallingState: () -> (GetSignallingResult) query;
+  joinQueue: (tags: vec text, videoEnabled: bool) -> (JoinResult);
+  pollMessages: () -> (PollMessagesResult) query;
+  pollTyping: () -> (PollTypingResult) query;
+  removeBlockedTerm: (term: text) -> ();
+  reportMessage: (sessionId: SessionId, messageId: MessageId, reason:
+   text) -> (ReportResult);
+  sendMessage: ("text": text) -> (SendMessageResult);
+  setAnswer: (sdp: text) -> (SignallingResult);
+  setOffer: (sdp: text) -> (SignallingResult);
+  setTyping: (isTyping: bool) -> (TypingResult);
+  skip: (tags: vec text, videoEnabled: bool) -> (SkipResult);
+}
